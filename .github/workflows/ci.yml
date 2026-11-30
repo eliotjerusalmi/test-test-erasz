@@ -40,9 +40,12 @@ jobs:
           [ "$FAILED" = "0" ] || exit 1
 
       - name: Notify Google Sheet
-        if: always()
+        # Skipped when the secret is not set (e.g. on a fork)
+        if: always() && env.SHEETS_WEBHOOK_URL != ''
+        env:
+          SHEETS_WEBHOOK_URL: ${{ secrets.SHEETS_WEBHOOK_URL }}
         run: |
-          curl --fail-with-body --no-location -X POST "${{ secrets.SHEETS_WEBHOOK_URL }}" \
+          curl --fail-with-body --no-location -X POST "$SHEETS_WEBHOOK_URL" \
             -H "Content-Type: application/json" \
             -d "{
               \"repo\": \"${{ github.repository }}\",
