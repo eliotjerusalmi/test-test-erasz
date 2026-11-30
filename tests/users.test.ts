@@ -14,5 +14,6 @@ describe("user related functions", () => {
       email: "example@example.com",
       name: "Example Name",
     });
+    
   });
 });
